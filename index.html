@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>The Estes's</title>
+    <meta name="description" content="The Estes's family budget, calendar, memories, checklist, and goals dashboard.">
+    <meta name="theme-color" content="#217975">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="The Estes's">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="masthead">
+        <div class="masthead-copy">
+          <p class="eyebrow">Family Home Base</p>
+          <h1>The Estes's</h1>
+          <p class="hero-copy">Plans, money, memories, and little wins in one cheerful place.</p>
+          <p class="date-line" id="todayLine"></p>
+        </div>
+      </header>
+
+      <nav class="tabs" role="tablist" aria-label="Family dashboard tabs">
+        <button class="tab-button is-active" id="home-tab" type="button" role="tab" aria-selected="true" aria-controls="home-panel" data-tab="home">Home</button>
+        <button class="tab-button" id="budget-tab" type="button" role="tab" aria-selected="false" aria-controls="budget-panel" data-tab="budget">Budget</button>
+        <button class="tab-button" id="calendar-tab" type="button" role="tab" aria-selected="false" aria-controls="calendar-panel" data-tab="calendar">Calendar</button>
+        <button class="tab-button" id="memories-tab" type="button" role="tab" aria-selected="false" aria-controls="memories-panel" data-tab="memories">Memories</button>
+        <button class="tab-button" id="todos-tab" type="button" role="tab" aria-selected="false" aria-controls="todos-panel" data-tab="todos">To-Dos & Goals</button>
+      </nav>
+
+      <main>
+        <section class="tab-panel is-active" id="home-panel" role="tabpanel" aria-labelledby="home-tab" data-panel="home">
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">This Week</p>
+              <h2>Family Snapshot</h2>
+            </div>
+          </div>
+
+          <div class="home-grid">
+            <section class="snapshot-card main-snapshot" aria-labelledby="homeMoneyTitle">
+              <div>
+                <p class="eyebrow">Money Mood</p>
+                <h3 id="homeMoneyTitle">Monthly Balance</h3>
+              </div>
+              <strong id="homeBalance">$0</strong>
+              <span id="homeBudgetNote">No budget limit saved yet.</span>
+            </section>
+
+            <section class="snapshot-card" aria-labelledby="homeNextEventTitle">
+              <div>
+                <p class="eyebrow">Next Up</p>
+                <h3 id="homeNextEventTitle">Calendar</h3>
+              </div>
+              <strong id="homeNextEvent">No events</strong>
+              <span id="homeNextEventDate">Add something fun to look forward to.</span>
+            </section>
+
+            <section class="snapshot-card" aria-labelledby="homeTaskTitle">
+              <div>
+                <p class="eyebrow">Done Together</p>
+                <h3 id="homeTaskTitle">Checklist</h3>
+              </div>
+              <strong id="homeTaskProgress">0%</strong>
+              <span id="homeTaskNote">Daily, monthly, and yearly tasks.</span>
+            </section>
+          </div>
+
+          <div class="home-lanes">
+            <section class="family-fun-panel" aria-labelledby="familyFunTitle">
+              <div class="card-title-row">
+                <div>
+                  <p class="eyebrow">Family Fun</p>
+                  <h3 id="familyFunTitle">Adventure Jar</h3>
+                </div>
+                <span class="counter-pill">Pick One</span>
+              </div>
+              <div class="fun-grid">
+                <article class="fun-tile">
+                  <span>Game Night</span>
+                  <strong>Board game + popcorn</strong>
+                </article>
+                <article class="fun-tile">
+                  <span>Memory Night</span>
+                  <strong>Upload 5 favorite photos</strong>
+                </article>
+                <article class="fun-tile">
+                  <span>Outing</span>
+                  <strong>Park walk or ice cream run</strong>
+                </article>
+                <article class="fun-tile">
+                  <span>Kindness</span>
+                  <strong>Do one helpful surprise</strong>
+                </article>
+              </div>
+            </section>
+
+            <section class="panel-card home-list-card" aria-labelledby="homeGoalsTitle">
+              <div class="card-title-row">
+                <div>
+                  <p class="eyebrow">Goals</p>
+                  <h3 id="homeGoalsTitle">What We Are Building</h3>
+                </div>
+              </div>
+              <div class="home-goal-list" id="homeGoalList"></div>
+              <p class="empty-state" id="emptyHomeGoals">No goals yet.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="budget-panel" role="tabpanel" aria-labelledby="budget-tab" data-panel="budget" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Money</p>
+              <h2>Family Budget</h2>
+            </div>
+            <label class="compact-field">
+              <span>Month</span>
+              <input id="budgetMonth" type="month">
+            </label>
+          </div>
+
+          <div class="metrics-grid" aria-label="Budget summary">
+            <article class="metric-card">
+              <span>Income</span>
+              <strong id="incomeTotal">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Spending</span>
+              <strong id="expenseTotal">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Remaining</span>
+              <strong id="remainingTotal">$0</strong>
+            </article>
+            <article class="metric-card">
+              <span>Limit Left</span>
+              <strong id="limitLeft">$0</strong>
+            </article>
+          </div>
+
+          <div class="budget-layout">
+            <form class="panel-card form-card" id="transactionForm">
+              <div class="card-title-row">
+                <h3>Add Transaction</h3>
+                <button class="primary-button" type="submit">Add</button>
+              </div>
+
+              <div class="form-grid">
+                <label>
+                  <span>Date</span>
+                  <input id="transactionDate" type="date" required>
+                </label>
+                <label>
+                  <span>Type</span>
+                  <select id="transactionType">
+                    <option value="expense">Expense</option>
+                    <option value="income">Income</option>
+                  </select>
+                </label>
+                <label>
+                  <span>Amount</span>
+                  <input id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="0.00" required>
+                </label>
+                <label>
+                  <span>Category</span>
+                  <select id="transactionCategory">
+                    <option>Housing</option>
+                    <option>Groceries</option>
+                    <option>Utilities</option>
+                    <option>Transportation</option>
+                    <option>Healthcare</option>
+                    <option>Kids</option>
+                    <option>Giving</option>
+                    <option>Savings</option>
+                    <option>Fun</option>
+                    <option>Other</option>
+                  </select>
+                </label>
+                <label class="wide-field">
+                  <span>Note</span>
+                  <input id="transactionNote" type="text" maxlength="80" placeholder="Paycheck, groceries, soccer fees">
+                </label>
+              </div>
+            </form>
+
+            <section class="panel-card plan-card" aria-labelledby="budgetPlanTitle">
+              <div class="card-title-row">
+                <h3 id="budgetPlanTitle">Monthly Plan</h3>
+                <button class="ghost-button" id="saveBudgetLimit" type="button">Save Limit</button>
+              </div>
+              <label>
+                <span>Spending Limit</span>
+                <input id="budgetLimitInput" type="number" min="0" step="1" placeholder="0">
+              </label>
+              <div class="progress-block">
+                <div class="progress-label">
+                  <span>Used</span>
+                  <strong id="budgetProgressText">0%</strong>
+                </div>
+                <div class="progress-track" aria-hidden="true">
+                  <div class="progress-fill" id="budgetProgress"></div>
+                </div>
+              </div>
+              <div class="category-breakdown" id="categoryBreakdown"></div>
+            </section>
+          </div>
+
+          <section class="panel-card table-card" aria-labelledby="transactionsTitle">
+            <div class="card-title-row">
+              <h3 id="transactionsTitle">Transactions</h3>
+              <button class="ghost-button" id="clearMonthTransactions" type="button">Clear Month</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Type</th>
+                    <th>Category</th>
+                    <th>Note</th>
+                    <th class="amount-col">Amount</th>
+                    <th class="action-col">Remove</th>
+                  </tr>
+                </thead>
+                <tbody id="transactionRows"></tbody>
+              </table>
+            </div>
+            <p class="empty-state" id="emptyTransactions">No transactions for this month.</p>
+          </section>
+        </section>
+
+        <section class="tab-panel" id="calendar-panel" role="tabpanel" aria-labelledby="calendar-tab" data-panel="calendar" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Events</p>
+              <h2>Family Calendar</h2>
+            </div>
+            <div class="month-controls" aria-label="Calendar controls">
+              <button class="icon-button" id="prevMonth" type="button" aria-label="Previous month">&#8249;</button>
+              <button class="ghost-button" id="todayMonth" type="button">Today</button>
+              <button class="icon-button" id="nextMonth" type="button" aria-label="Next month">&#8250;</button>
+            </div>
+          </div>
+
+          <div class="calendar-layout">
+            <section class="calendar-board" aria-labelledby="calendarMonthLabel">
+              <h3 id="calendarMonthLabel"></h3>
+              <div class="weekday-row" aria-hidden="true">
+                <span>Sun</span>
+                <span>Mon</span>
+                <span>Tue</span>
+                <span>Wed</span>
+                <span>Thu</span>
+                <span>Fri</span>
+                <span>Sat</span>
+              </div>
+              <div class="calendar-grid" id="calendarGrid"></div>
+            </section>
+
+            <aside class="panel-card event-card" aria-labelledby="eventFormTitle">
+              <h3 id="eventFormTitle">Add Event</h3>
+              <form id="eventForm" class="stacked-form">
+                <label>
+                  <span>Title</span>
+                  <input id="eventTitle" type="text" maxlength="70" placeholder="Dinner, bill due, practice" required>
+                </label>
+                <label>
+                  <span>Date</span>
+                  <input id="eventDate" type="date" required>
+                </label>
+                <label>
+                  <span>Color</span>
+                  <input id="eventColor" type="color" value="#217975">
+                </label>
+                <button class="primary-button full-button" type="submit">Add Event</button>
+              </form>
+              <div class="upcoming-list" id="upcomingEvents"></div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="memories-panel" role="tabpanel" aria-labelledby="memories-tab" data-panel="memories" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Photos</p>
+              <h2>Memories</h2>
+            </div>
+            <label class="upload-button">
+              <span>Upload Pictures</span>
+              <input id="memoryUpload" type="file" accept="image/*" multiple>
+            </label>
+          </div>
+
+          <div class="memories-layout">
+            <section class="slideshow-panel" aria-labelledby="slideshowTitle">
+              <div class="card-title-row">
+                <h3 id="slideshowTitle">Slideshow</h3>
+                <span class="counter-pill" id="memoryCounter">0 / 0</span>
+              </div>
+              <div class="slideshow-frame">
+                <img id="memorySlide" src="./assets/family-command-center.png" alt="Current memory">
+                <div class="slide-caption" id="memoryCaption">No photos yet.</div>
+              </div>
+              <div class="slideshow-controls">
+                <button class="icon-button" id="prevMemory" type="button" aria-label="Previous picture">&#8249;</button>
+                <button class="ghost-button" id="playMemory" type="button">Play</button>
+                <button class="icon-button" id="nextMemory" type="button" aria-label="Next picture">&#8250;</button>
+                <button class="danger-button" id="deleteMemory" type="button">Delete</button>
+              </div>
+            </section>
+
+            <section class="gallery-panel" aria-labelledby="galleryTitle">
+              <h3 id="galleryTitle">Gallery</h3>
+              <div class="gallery-grid" id="memoryGallery"></div>
+              <p class="empty-state" id="emptyMemories">No pictures uploaded.</p>
+            </section>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="todos-panel" role="tabpanel" aria-labelledby="todos-tab" data-panel="todos" hidden>
+          <div class="panel-heading">
+            <div>
+              <p class="eyebrow">Progress</p>
+              <h2>To-Dos & Goals</h2>
+            </div>
+          </div>
+
+          <div class="todo-layout">
+            <div class="checklist-grid" id="checklistGrid">
+              <section class="panel-card checklist-column" data-cadence="daily">
+                <h3>Daily</h3>
+                <form class="task-form" data-cadence="daily">
+                  <input type="text" maxlength="80" placeholder="Add daily item" aria-label="Add daily item">
+                  <button class="primary-button" type="submit">Add</button>
+                </form>
+                <ul class="task-list" id="dailyTasks"></ul>
+              </section>
+
+              <section class="panel-card checklist-column" data-cadence="monthly">
+                <h3>Monthly</h3>
+                <form class="task-form" data-cadence="monthly">
+                  <input type="text" maxlength="80" placeholder="Add monthly item" aria-label="Add monthly item">
+                  <button class="primary-button" type="submit">Add</button>
+                </form>
+                <ul class="task-list" id="monthlyTasks"></ul>
+              </section>
+
+              <section class="panel-card checklist-column" data-cadence="yearly">
+                <h3>Yearly</h3>
+                <form class="task-form" data-cadence="yearly">
+                  <input type="text" maxlength="80" placeholder="Add yearly item" aria-label="Add yearly item">
+                  <button class="primary-button" type="submit">Add</button>
+                </form>
+                <ul class="task-list" id="yearlyTasks"></ul>
+              </section>
+            </div>
+
+            <section class="panel-card goals-card" aria-labelledby="goalsTitle">
+              <div class="card-title-row">
+                <h3 id="goalsTitle">Goals</h3>
+              </div>
+              <form id="goalForm" class="goal-form">
+                <label>
+                  <span>Goal</span>
+                  <input id="goalTitle" type="text" maxlength="80" placeholder="Emergency fund, vacation, debt payoff" required>
+                </label>
+                <label>
+                  <span>Target</span>
+                  <input id="goalTarget" type="number" min="1" step="1" placeholder="1000" required>
+                </label>
+                <label>
+                  <span>Current</span>
+                  <input id="goalCurrent" type="number" min="0" step="1" placeholder="0">
+                </label>
+                <label>
+                  <span>Due</span>
+                  <input id="goalDue" type="date">
+                </label>
+                <button class="primary-button full-button" type="submit">Add Goal</button>
+              </form>
+              <div class="goal-list" id="goalList"></div>
+              <p class="empty-state" id="emptyGoals">No goals yet.</p>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <noscript>This webpage needs JavaScript enabled.</noscript>
+    <script src="./app.js" defer></script>
+  </body>
+</html>
